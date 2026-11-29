@@ -152,6 +152,8 @@ export async function listActiveMembers(
 
     const searchCondition = or(
       like(profiles.displayNameSearch, prefix),
+      // Also match the beginning of a later name word (e.g. a surname).
+      like(profiles.displayNameSearch, `% ${prefix}`),
       like(profiles.programSearch, prefix),
       like(sql`lower(${profiles.company})`, prefix),
       like(sql`lower(${profiles.jobTitle})`, prefix),
